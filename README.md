@@ -1,4 +1,4 @@
-# Vélo Urban — Minimal Bike Rental System
+# Minimal Bike Rental System
 
 A clean, fully functional, interactive bike rental system written purely in **HTML, CSS, and Vanilla JavaScript**. Built with zero frameworks, zero external dependencies, and an uncluttered, humanized design inspired by European city bike networks.
 
@@ -16,11 +16,10 @@ All three core files are located in your workspace root directory:
 
 ## 🚲 Features
 
-- **Core Records**: Centralized tracking of bicycles, municipal docking stations, and rental history logs.
+- **Core Records**: Centralized tracking of bikes, municipal docking stations, and rental history logs.
 - **User Workflows**:
-  - Live search & category filters (City Cruiser, E-Bike, Gravel, Cargo).
+  - Live search & category filters (City Cruiser, Bikes).
   - One-click rental modal with duration planning and instant price calculator.
-  - Active ride console with live stopwatch ticker (`00:00:00`) and dynamic accrued cost.
   - Return workflow to dock the bike at any station and log its condition.
 - **Status Reporting**:
   - Top live bar showing available bikes, active rides, open docks, and total revenue.
