@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexaForge - Bike Rental System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><nav aria-label="Primary"><span class="brand">NexaForge Bikes</span><div id="navUser" class="row"></div></nav></header>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <main>
+    <section id="authBox" class="card auth">
+      <h1 id="authHeading" class="sr-only">Account Access</h1>
+      <div class="row">
+        <button type="button" id="tabLogin" aria-pressed="true">Login</button>
+        <button type="button" id="tabReg" class="btn-sec" aria-pressed="false">Register</button>
+      </div>
+      <form id="authForm" aria-labelledby="authHeading" novalidate>
+        <input id="authName" name="name" class="hidden" placeholder="Full Name" aria-label="Full Name" autocomplete="name">
+        <input id="authEmail" name="email" type="email" placeholder="Email Address" aria-label="Email Address" autocomplete="email" autocapitalize="none" spellcheck="false" required>
+        <input id="authPass" name="password" type="password" placeholder="Password (min 4 chars)" aria-label="Password" autocomplete="current-password" minlength="4" required>
+        <select id="authRole" name="role" class="hidden" aria-label="Account Role">
+          <option value="Renter">Renter (Book Bikes)</option>
+          <option value="Owner">Owner (List Bikes)</option>
+        </select>
+        <p id="authErr" class="err" role="alert"></p>
+        <button type="submit" id="authBtn">Login</button>
+      </form>
+      <p class="small muted">Demo: owner@demo.com / renter@demo.com / admin@demo.com (Pass: 1234)</p>
+    </section>
+    <div id="app" class="hidden">
+      <section id="browseView" class="card">
+        <h1>Find Bikes Nearby</h1>
+        <search class="row" aria-label="Filter bikes">
+          <input id="search" type="search" placeholder="Search model or location..." aria-label="Search model or location" spellcheck="false">
+          <select id="filterStatus" aria-label="Filter by availability status">
+            <option value="All">All Status</option>
+            <option value="Available">Available</option>
+            <option value="Booked">Booked</option>
+          </select>
+        </search>
+        <div id="bikeGrid" class="grid"></div>
+      </section>
+      <section id="dashView" class="hidden">
+        <h1 id="dashTitle" class="dash-title">Dashboard</h1>
+        <div id="reports" class="grid"></div>
+        <div class="card dash-bar">
+          <div class="bike-top"><label id="dashSummaryLabel" for="dashProg">Fleet Overview</label><span id="dashPct" class="small muted"></span></div>
+          <progress id="dashProg" value="0" max="100"></progress>
+          <div id="dashBreakdown" class="row small muted"></div>
+        </div>
+        <section id="ownerForm" class="card hidden">
+          <h2 id="formHeading">List a New Bike</h2>
+          <form id="bikeForm" class="row" aria-labelledby="formHeading" novalidate>
+            <input id="bikeId" type="hidden">
+            <input id="bikeModel" placeholder="Bike Model (e.g. Activa 6G)" aria-label="Bike Model" required>
+            <input id="bikeLoc" placeholder="Location (e.g. Law Gate)" aria-label="Location" required>
+            <input id="bikeRate" type="number" min="50" placeholder="Price ₹/day" aria-label="Price per day in rupees" required>
+            <input id="bikeImg" type="file" accept="image/*" aria-label="Bike image">
+            <button type="submit">Save Bike</button>
+            <button type="button" class="btn-sec hidden" id="cancelEdit">Cancel</button>
+          </form>
+        </section>
+        <section id="manageCard" class="card hidden">
+          <h2 id="manageTitle">Manage</h2>
+          <div id="manageTable" class="table-wrap" tabindex="0" role="region" aria-labelledby="manageTitle"></div>
+        </section>
+        <section class="card">
+          <h2 id="bookingTitle">Booking Requests & Status</h2>
+          <div id="bookingTable" class="table-wrap" tabindex="0" role="region" aria-labelledby="bookingTitle"></div>
+        </section>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
